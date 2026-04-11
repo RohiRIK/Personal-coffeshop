@@ -136,12 +136,15 @@ export async function getUser(uid: string): Promise<User | null> {
 
     if (docSnap.exists()) {
       const data = docSnap.data();
+      console.log("User document found:", data);
       return {
         uid,
         ...data,
+        role: data.role || "guest",
         createdAt: data.createdAt?.toDate() || new Date(),
       } as User;
     }
+    console.log("User document not found for uid:", uid);
     return null;
   } catch (error) {
     console.error("Error getting user:", error);

@@ -4,6 +4,28 @@ All notable changes to the **Personal Coffeshop** platform are documented here.
 
 ---
 
+## [2026-04-11] — Swarm Deployment & Admin Access Control
+
+### 🚀 Deployment
+
+- **Docker Swarm Stack** — Deploy to production via Docker Swarm at `brista.rohi-lab.org` (stack #19)
+- **GitHub Container Registry** — Image pushed to `ghcr.io/rohirik/personal-coffeshop:latest`
+- **Traefik Integration** — SSL via Let's Encrypt (Cloudflare DNS-01), secure headers middleware
+- **Shepherd Auto-Update** — Watchtower enabled for automatic image updates
+
+### ✨ Features
+
+- **Admin Access Control** — Non-admin users are now redirected to `/menu` when trying to access `/admin`
+- **Role-Based Redirect** — Login type (Admin/Shop) determines post-login redirect destination
+
+### 🐛 Fixes
+
+- **Firebase SDK Upgrade** — Upgraded from `12.8.0` to `12.12.0` to fix "FIRESTORE INTERNAL ASSERTION FAILED" error
+- **User Role Default** — Ensure role defaults to "guest" when missing from Firestore document
+- **Debug Logging** — Added console logs to trace user role fetching issues
+
+---
+
 ## [2026-02-18] — Deployment Fixes & Menu Visibility
 
 ### 🐛 Fixes

@@ -16,10 +16,10 @@ export default function AdminLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
-    // Basic auth check - in production we'd check user.role === 'admin'
-    // For now, we allow any logged in user but eventually we should enforce role
     if (!loading && !user) {
       router.push("/login");
+    } else if (!loading && user && user.role !== "admin") {
+      router.push("/menu");
     }
   }, [user, loading, router]);
 
